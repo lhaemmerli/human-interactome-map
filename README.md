@@ -45,8 +45,9 @@ human proteome, Human Protein Atlas `proteinatlas.tsv`).
 - **Complex viewer** ("3D" next to each partner): intersects both proteins' PDBe best-structure lists to find a
   solved complex containing both; otherwise shows the 3did example structure for their domain pair. Chains are
   fetched individually from the RCSB model server; interface residues (heavy atoms within 4.5 Å) are drawn as sticks.
-- **Guided tour**: opens automatically on the first visit (remembered in the browser's localStorage) and can be
-  replayed with the **i** button. Steps are defined in the `TOUR` array in `docs/index.html`.
+- **Guided tour**: opens on the first visit, after the level is chosen (remembered in the browser's localStorage),
+  and can be replayed with the **i** button. Steps are defined in the `TOUR` array in `docs/index.html`; steps
+  for sections hidden at the current level are skipped.
 
 ## Features
 
@@ -76,6 +77,12 @@ human proteome, Human Protein Atlas `proteinatlas.tsv`).
   shown on the AlphaFold structure.
 - **Methods & citation** (`docs/methods.html`): data versions, methods, statistics, limitations; `CITATION.cff`.
 - **Beginner's guide** (`docs/learn.html`): interactive introduction to proteins, interactions and hubs.
+- **Levels** (Beginner / Student / Expert): chosen on the first visit, changeable with the **View** button.
+  Elements tagged `data-lvl="2"` or `data-lvl="3"` are hidden below that level; Expert shows everything.
+  A shared link that needs a hidden section (gene list, path, pathway) raises the level for that visit only.
+- **Exercises & quiz**: guided tasks done on the map (`EX` in `docs/index.html`), with answers computed from
+  the data so they stay correct after a rebuild, and a quiz generated from the data (`QGEN`), both adapted to
+  the level. Completed exercises are remembered in localStorage.
 - **English / French**: chosen from the browser language, switchable with the FR/EN button (remembered),
   or forced with `?lang=fr` / `?lang=en`. Protein descriptions stay in English (UniProt).
 - **Easy picking**: while a filter, gene list, path or protein is highlighted, grey proteins ignore the mouse

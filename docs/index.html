@@ -128,17 +128,17 @@ textarea { width: 100%; min-height: 64px; resize: vertical; padding: 7px 10px; b
 .evbox li { margin: 2px 0; }
 .evbox .yr { color: var(--muted); }
 .tmb { display: inline-block; font-size: 10.5px; border: 1px dashed var(--muted); color: var(--muted); border-radius: 8px; padding: 0 6px; margin: 1px 3px 1px 0; }
-#cov { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; padding: 16px; }
-#cov .card { position: relative; background: var(--panel); color: var(--ink); border: 1px solid var(--border); border-radius: 10px; width: 100%; max-width: 660px;
+.modal { position: fixed; inset: 0; z-index: 40; background: rgba(0,0,0,.5); display: flex; align-items: center; justify-content: center; padding: 16px; }
+.modal .card { position: relative; background: var(--panel); color: var(--ink); border: 1px solid var(--border); border-radius: 10px; width: 100%; max-width: 660px;
   max-height: calc(100vh - 32px); overflow: auto; padding: 18px 20px 14px; box-shadow: 0 12px 40px rgba(0,0,0,.3); font-size: 13.5px; line-height: 1.5; }
-#cov h2 { margin: 0 28px 4px 0; font-size: 18px; text-transform: none; letter-spacing: 0; color: var(--ink); font-weight: 650; }
-#cov h3 { margin: 18px 0 6px; font-size: 14px; color: var(--ink); }
+.modal h2 { margin: 0 28px 4px 0; font-size: 18px; text-transform: none; letter-spacing: 0; color: var(--ink); font-weight: 650; }
+.modal h3 { margin: 18px 0 6px; font-size: 14px; color: var(--ink); }
 .cvgroup .cvtrack { background: var(--grid); border-radius: 0 4px 4px 0; }
-#cov .lead { font-size: 15px; margin: 4px 0 10px; }
-#cov .x { position: absolute; top: 10px; right: 10px; }
-#cov p { margin: 6px 0; color: var(--ink-2); }
-#cov p b, #cov .lead b { color: var(--ink); }
-#cov .src { font-size: 11.5px; color: var(--muted); }
+.modal .lead { font-size: 15px; margin: 4px 0 10px; }
+.modal .x { position: absolute; top: 10px; right: 10px; }
+.modal p { margin: 6px 0; color: var(--ink-2); }
+.modal p b, .modal .lead b { color: var(--ink); }
+.modal .src { font-size: 11.5px; color: var(--muted); }
 .cvrow { display: grid; grid-template-columns: minmax(0, 15em) minmax(60px, 1fr) 7.5em; gap: 2px 10px; align-items: center; padding: 3px 0; }
 .cvrow .lbl { color: var(--ink-2); }
 .cvrow.hl .lbl { color: var(--ink); font-weight: 600; }
@@ -255,7 +255,45 @@ a { color: var(--s1); }
 #tourCard .dots { display: flex; gap: 4px; margin-top: 8px; }
 #tourCard .dots i { width: 6px; height: 6px; border-radius: 50%; background: var(--grid); }
 #tourCard .dots i.on { background: var(--s1); }
+/* expertise levels: 1 beginner, 2 student, 3 expert (everything) */
+body[data-level="1"] [data-lvl="2"], body[data-level="1"] [data-lvl="3"], body[data-level="2"] [data-lvl="3"] { display: none !important; }
+.modebar { display: flex; flex-wrap: wrap; gap: 6px; margin: 0 0 12px; }
+#levelBtn b { color: var(--ink); font-weight: 600; }
+.lvopts { display: grid; gap: 8px; margin: 12px 0 6px; }
+.lvopt { text-align: left; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 10px 12px; cursor: pointer; color: var(--ink-2); font: inherit; }
+.lvopt:hover { border-color: var(--s1); background: var(--accent-wash); }
+.lvopt.on { border-color: var(--s1); box-shadow: inset 0 0 0 1px var(--s1); }
+.lvopt b { display: block; color: var(--ink); font-size: 14.5px; margin-bottom: 2px; }
+.lvopt small { display: block; color: var(--muted); margin-top: 3px; font-size: 12px; }
+#practice { position: absolute; top: 10px; right: 12px; z-index: 8; width: 340px; max-width: calc(100% - 24px); max-height: calc(100% - 70px); overflow: auto;
+  background: var(--panel); color: var(--ink); border: 1px solid var(--border); border-radius: 10px; box-shadow: 0 10px 30px rgba(0,0,0,.25); padding: 12px 14px; font-size: 13px; }
+#practice .x { position: absolute; top: 10px; right: 10px; }
+#practice h3 { margin: 6px 0; font-size: 15px; }
+#practice p { margin: 6px 0; color: var(--ink-2); }
+#practice p b { color: var(--ink); }
+#practice .tabs { margin-right: 34px; }
+#practice .exl { list-style: none; margin: 6px 0; padding: 0; }
+#practice .exl li { display: grid; grid-template-columns: 16px 1fr auto; gap: 6px; align-items: baseline; padding: 6px; border-radius: 6px; cursor: pointer; color: var(--ink-2); }
+#practice .exl li:hover { background: var(--accent-wash); color: var(--ink); }
+#practice .exl .ok { color: var(--s3); font-weight: 700; }
+#practice .exl .lv { font-size: 11px; color: var(--muted); }
+#practice .meta { color: var(--muted); font-size: 11px; text-transform: uppercase; letter-spacing: .06em; }
+#practice input[type=text] { width: 100%; padding: 6px 9px; border-radius: 6px; border: 1px solid var(--axis); background: var(--surface); color: var(--ink); font: inherit; }
+#practice details { margin: 6px 0; color: var(--ink-2); }
+#practice summary { cursor: pointer; color: var(--s1); font-size: 12px; }
+.qopts { display: grid; gap: 6px; margin: 8px 0; }
+.qopt { text-align: left; background: var(--surface); border: 1px solid var(--border); border-radius: 6px; padding: 6px 10px; cursor: pointer; color: var(--ink); font: inherit; }
+.qopt:hover:not(:disabled) { border-color: var(--s1); background: var(--accent-wash); }
+.qopt:disabled { cursor: default; }
+.qopt.right { border-color: var(--s3); background: rgba(27,175,122,.14); }
+.qopt.wrong { border-color: #d03b3b; background: rgba(208,59,59,.10); }
+.fb { border-radius: 6px; padding: 6px 10px; margin: 8px 0; color: var(--ink); }
+.fb.good { background: rgba(27,175,122,.14); border-left: 3px solid var(--s3); }
+.fb.bad { background: rgba(208,59,59,.10); border-left: 3px solid #d03b3b; }
+.fb .learn { margin-top: 4px; color: var(--ink-2); }
+.score { float: right; color: var(--muted); font-variant-numeric: tabular-nums; font-size: 12px; margin-right: 34px; }
 @media (max-width: 900px) {
+  #practice { position: fixed; top: auto; bottom: 8px; left: 8px; right: 8px; width: auto; max-width: none; max-height: 50vh; }
   body, body.no-detail { grid-template-columns: 1fr; grid-template-rows: 45vh 1fr; overflow: auto; }
   #stage { grid-row: 1; } #left { grid-row: 2; }
   #right { position: fixed; inset: auto 0 0 0; max-height: 55vh; z-index: 5; border-top: 1px solid var(--border); }
@@ -273,17 +311,21 @@ a { color: var(--s1); }
   <h1 data-t>Human Interactome Map</h1>
   <p class="sub" id="meta" data-t>Loading…</p>
   <p class="sub" style="margin-top:-6px"><a href="learn.html" data-t>New to proteins? Start here →</a><br><a href="#" id="covLink" data-t>How much of the human proteome is this? →</a></p>
+  <div class="modebar"><button class="btn" id="levelBtn" title="Choose how much detail is shown" data-tt></button><button class="btn" id="practiceBtn" title="Guided exercises and a quiz built from the map" data-tt data-t>Exercises & quiz</button></div>
   <div class="search-wrap">
     <input type="search" id="search" placeholder="Gene or protein name (e.g. ACTB, insulin, p53)…" data-tp autocomplete="off"
       role="combobox" aria-controls="suggest" aria-expanded="false">
     <ul class="suggest" id="suggest" role="listbox"></ul>
   </div>
 
+  <section data-lvl="2">
   <h2><span data-t>Your gene list</span> <button id="geneEx" title="Load an example: the p53 pathway" data-tt data-t>example</button></h2>
   <textarea id="geneInput" placeholder="Paste gene or protein names: one per line, or separated by spaces or commas" data-tp></textarea>
   <div class="actions"><button class="btn primary" id="geneGo" data-t>Analyse list</button><button class="btn" id="geneClear" data-t>clear</button></div>
   <div id="geneMsg" class="note"></div>
+  </section>
 
+  <section data-lvl="2">
   <h2 data-t>Path between two proteins</h2>
   <div class="search-wrap"><input type="search" id="pathFrom" placeholder="From… (e.g. INS)" data-tp autocomplete="off"><ul class="suggest" id="sugFrom"></ul></div>
   <div class="search-wrap" style="margin-top:6px"><input type="search" id="pathTo" placeholder="To… (e.g. AKT1)" data-tp autocomplete="off"><ul class="suggest" id="sugTo"></ul></div>
@@ -291,13 +333,14 @@ a { color: var(--s1); }
   <div class="row"><label><input type="checkbox" id="pathNoTm" checked> <span data-t>Ignore links supported only by text mining</span></label></div>
   <div class="actions"><button class="btn primary" id="pathGo" data-t>Find path</button><button class="btn" id="pathClear" data-t>clear</button></div>
   <div id="pathOut"></div>
+  </section>
 
   <h2 data-t>Display</h2>
   <div class="row"><label><input type="checkbox" id="onlyMatch"> <span data-t>Hide non-matching proteins</span></label></div>
-  <div class="row"><label><input type="checkbox" id="effEdges" checked> <span data-t>Show activation / inhibition links</span></label></div>
-  <div class="row"><label><input type="checkbox" id="allEdges"> <span data-t>Show all interactions (slow)</span></label></div>
+  <div class="row" data-lvl="2"><label><input type="checkbox" id="effEdges" checked> <span data-t>Show activation / inhibition links</span></label></div>
+  <div class="row" data-lvl="2"><label><input type="checkbox" id="allEdges"> <span data-t>Show all interactions (slow)</span></label></div>
   <div class="row"><label><input type="checkbox" id="rings" checked> <span data-t>Connectivity rings</span></label></div>
-  <div class="row"><span data-t>Min. partners</span> <input type="range" id="minDeg" min="1" max="100" value="1" style="flex:1"><span id="minDegV">1</span></div>
+  <div class="row" data-lvl="2"><span data-t>Min. partners</span> <input type="range" id="minDeg" min="1" max="100" value="1" style="flex:1"><span id="minDegV">1</span></div>
 
   <h2><span data-t>Function</span> <button id="clearF" data-t>clear</button></h2>
   <div class="checklist" id="funcList"></div>
@@ -310,11 +353,13 @@ a { color: var(--s1); }
   <div class="checklist" id="disList"></div>
   <p class="note" data-t>Genes with disease-causing variants or cancer involvement (UniProt / Human Protein Atlas). Within a group any ticked item matches; across groups (function, system, disease) all must match.</p>
 
+  <section data-lvl="2">
   <h2><span data-t>Pathway (Reactome)</span> <button id="clearP" data-t>clear</button></h2>
   <div class="search-wrap"><input type="search" id="pwSearch" placeholder="Search a pathway (e.g. insulin, apoptosis)…" data-tp autocomplete="off"><ul class="suggest" id="pwSug"></ul></div>
   <div class="chips" id="pwChips" style="margin-top:6px"></div>
+  </section>
 
-  <h2><span id="matchTitle">Most connected proteins</span> <button id="matchCsv" title="Download all matching proteins as CSV" data-tt>CSV</button></h2>
+  <h2><span id="matchTitle">Most connected proteins</span> <button id="matchCsv" data-lvl="2" title="Download all matching proteins as CSV" data-tt>CSV</button></h2>
   <div id="matches"></div>
   <p class="note" data-t>Data: STRING v12 physical interactions (confidence ≥ <span id="minScore"></span>), UniProt keywords, Human Protein Atlas.</p>
   <p class="note contact"><a href="methods.html" data-t>Methods, data sources & how to cite</a> · <span data-t>Contact:</span> <a id="contactLink" href="#">…</a></p>
@@ -323,8 +368,10 @@ a { color: var(--s1); }
 <main id="stage">
   <div id="graph"></div>
   <div id="nb" hidden></div>
-  <div id="cov" hidden role="dialog" aria-modal="true" aria-labelledby="covTitle"></div>
+  <div id="practice" hidden role="dialog" aria-label="Exercises and quiz"></div>
+  <div id="cov" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="covTitle"></div>
   <canvas id="overlay"></canvas>
+  <div id="lvl" class="modal" hidden role="dialog" aria-modal="true" aria-labelledby="lvlTitle"></div>
   <div id="status"></div>
   <div id="legend"></div>
   <div id="zoom"><button class="btn" id="zin">+</button><button class="btn" id="zout">−</button><button class="btn" id="zreset" title="Reset view" data-tt>⟲</button><button class="btn" id="pngBtn" title="Download the map as a PNG image" data-tt>⤓</button></div>
@@ -336,9 +383,9 @@ a { color: var(--s1); }
   <section id="structBox" hidden>
     <div class="tabs"><button data-src="af">AlphaFold</button><button data-src="pdb">Experimental (PDB)</button><button data-src="cx">Complex</button></div>
     <div id="mol"><div id="structMsg"></div><div id="structHover"></div></div>
-    <div id="afColor" class="tabs" hidden><button data-c="plddt" data-t>Colour: confidence</button><button data-c="am" data-t>Colour: mutation sensitivity</button></div>
+    <div id="afColor" class="tabs" hidden data-lvl="3"><button data-c="plddt" data-t>Colour: confidence</button><button data-c="am" data-t>Colour: mutation sensitivity</button></div>
     <div id="plddtLegend" hidden></div>
-    <div id="varBox" hidden><label><input type="checkbox" id="varToggle"> <span class="vdot"></span> <span id="varLabel"></span></label><div id="varList" class="chips"></div></div>
+    <div id="varBox" hidden data-lvl="2"><label><input type="checkbox" id="varToggle"> <span class="vdot"></span> <span id="varLabel"></span></label><div id="varList" class="chips"></div></div>
     <div id="structInfo" class="note"></div>
   </section>
 </aside>
@@ -631,9 +678,104 @@ const FR = {
   "The matching proteins": "Les protéines sélectionnées",
   "The matching proteins are listed here, most connected first. Click one to open it. Each list has a <b>clear</b> button, and the display options above let you hide non-matching proteins or set a minimum number of partners.":
     "Les protéines sélectionnées sont listées ici, les plus connectées d'abord. Cliquez sur l'une d'elles pour l'ouvrir. Chaque liste a un bouton <b>effacer</b>, et les options d'affichage plus haut permettent de masquer les autres protéines ou de fixer un nombre minimum de partenaires.",
+  // levels, exercises and quiz
+  "Choose how much detail is shown": "Choisir la quantité de détails affichés",
+  "Guided exercises and a quiz built from the map": "Exercices guidés et quiz construits à partir de la carte",
+  "Exercises & quiz": "Exercices & quiz",
+  "View: <b>{name}</b>": "Vue : <b>{name}</b>",
+  "Beginner": "Débutant", "Student": "Étudiant", "Expert": "Expert",
+  "New to biology or to proteins. A simple view: search, filters by function, body system and disease, and the main facts about each protein.":
+    "Vous découvrez la biologie ou les protéines. Une vue simple : recherche, filtres par fonction, système du corps et maladie, et l'essentiel sur chaque protéine.",
+  "Hidden: gene lists, paths, pathways, drugs, domains and statistics.": "Masqués : listes de gènes, chemins, voies, médicaments, domaines et statistiques.",
+  "You have studied some biology. Adds paths between proteins, gene-list analysis, pathways, drugs, protein domains and the evidence behind each interaction.":
+    "Vous avez étudié un peu de biologie. Ajoute les chemins entre protéines, l'analyse de listes de gènes, les voies, les médicaments, les domaines protéiques et les preuves de chaque interaction.",
+  "Hidden: binding interfaces, domain statistics and mutation-sensitivity colours.": "Masqués : interfaces de liaison, statistiques de domaines et couleurs de sensibilité aux mutations.",
+  "Researcher or advanced student. Every section and every option.": "Chercheur ou étudiant avancé. Toutes les sections et toutes les options.",
+  "Nothing hidden.": "Rien n'est masqué.",
+  "Welcome! How familiar are you with biology?": "Bienvenue ! Quel est votre niveau en biologie ?",
+  "How much detail do you want?": "Combien de détails voulez-vous ?",
+  "Pick a view. Beginners see the essentials; experts see every section. You can change this anytime with the <b>View</b> button at the top left.":
+    "Choisissez une vue. Les débutants voient l'essentiel, les experts toutes les sections. Vous pouvez changer à tout moment avec le bouton <b>Vue</b> en haut à gauche.",
+  "Showing more sections, as this link needs them": "Plus de sections affichées, car ce lien en a besoin",
+  "Exercises": "Exercices", "Quiz": "Quiz",
+  "Short tasks to do on the map. Your answers are checked against the data.": "De courtes tâches à faire sur la carte. Vos réponses sont vérifiées à partir des données.",
+  "{d} of {n} done": "{d} sur {n} faits",
+  "{n} more exercises in a more detailed view.": "{n} exercices de plus dans une vue plus détaillée.",
+  "Change view": "Changer de vue",
+  "Exercise {k} of {n}": "Exercice {k} sur {n}",
+  "Your answer (a number)": "Votre réponse (un nombre)", "A gene name, e.g. ABC1": "Un nom de gène, p. ex. ABC1",
+  "Check": "Vérifier", "Hint": "Indice", "Correct!": "Correct !", "Answer: {a}": "Réponse : {a}",
+  "Not yet. Follow the hint, then press Check again.": "Pas encore. Suivez l'indice, puis appuyez de nouveau sur Vérifier.",
+  "Not quite. Try again, or use the hint.": "Pas tout à fait. Réessayez, ou utilisez l'indice.",
+  "All exercises": "Tous les exercices", "Show answer": "Voir la réponse", "Next exercise": "Exercice suivant",
+  "Score: {a} / {b}": "Score : {a} / {b}", "Not this time.": "Pas cette fois.", "Show on map": "Voir sur la carte", "Next question": "Question suivante",
+  "Tip: you may use the map to find the answer.": "Astuce : vous pouvez utiliser la carte pour trouver la réponse.",
+  "Find a protein": "Trouver une protéine",
+  "Use the search box to find <b>insulin</b> and open it.": "Utilisez la recherche pour trouver l'<b>insuline</b> et l'ouvrir.",
+  "Type “insulin” in the search box at the top left and pick <b>INS</b> from the suggestions.": "Tapez « insulin » dans la recherche en haut à gauche et choisissez <b>INS</b> dans les suggestions.",
+  "Insulin is the hormone that lowers blood sugar. It has only {n} partners, so it sits far from the centre: proteins with many partners sit in the middle of the map.":
+    "L'insuline est l'hormone qui fait baisser le sucre dans le sang. Elle n'a que {n} partenaires, elle est donc loin du centre : les protéines avec beaucoup de partenaires sont au milieu de la carte.",
+  "A hub protein": "Une protéine carrefour",
+  "How many interaction partners does <b>p53</b> (gene TP53) have?": "Combien de partenaires d'interaction a <b>p53</b> (gène TP53) ?",
+  "Search for p53, open it and look at <b>Connectivity</b> in the right panel.": "Cherchez p53, ouvrez-la et regardez <b>Connectivité</b> dans le panneau de droite.",
+  "p53 is one of the most connected proteins (rank #{r} of {N}). It is called the “guardian of the genome”: it stops damaged cells from dividing. Very connected proteins like this are called <b>hubs</b>.":
+    "p53 est l'une des protéines les plus connectées (rang n° {r} sur {N}). On l'appelle le « gardien du génome » : elle empêche les cellules endommagées de se diviser. Les protéines très connectées comme celle-ci sont appelées <b>hubs</b> (carrefours).",
+  "Combine filters": "Combiner des filtres",
+  "Show only proteins that are <b>kinases</b> and linked to <b>cancer</b>. How many proteins match?": "Affichez seulement les protéines qui sont des <b>kinases</b> et liées au <b>cancer</b>. Combien de protéines correspondent ?",
+  "Tick <b>Kinase</b> under Function and <b>Cancer</b> under Disease. The number appears above the list of proteins.": "Cochez <b>Kinase</b> sous Fonction et <b>Cancer</b> sous Maladie. Le nombre s'affiche au-dessus de la liste des protéines.",
+  "Kinases switch other proteins on or off by attaching a phosphate group. Many cancers are driven by over-active kinases, so many modern cancer drugs are kinase inhibitors.":
+    "Les kinases activent ou désactivent d'autres protéines en y fixant un groupe phosphate. Beaucoup de cancers sont entraînés par des kinases trop actives : de nombreux médicaments modernes contre le cancer sont donc des inhibiteurs de kinases.",
+  "A disease gene": "Un gène de maladie",
+  "Open <b>HBB</b> (haemoglobin subunit beta). Which disease group is it linked to?": "Ouvrez <b>HBB</b> (sous-unité bêta de l'hémoglobine). À quel groupe de maladies est-elle liée ?",
+  "Search for HBB and look at <b>Disease involvement</b> in the right panel.": "Cherchez HBB et regardez <b>Maladies associées</b> dans le panneau de droite.",
+  "Haemoglobin carries oxygen in red blood cells. Mutations in HBB cause sickle cell disease and beta-thalassaemia, two of the most common inherited diseases worldwide.":
+    "L'hémoglobine transporte l'oxygène dans les globules rouges. Des mutations de HBB causent la drépanocytose et la bêta-thalassémie, deux des maladies héréditaires les plus fréquentes au monde.",
+  "From hormone to signal": "De l'hormone au signal",
+  "Find the shortest path from <b>INS</b> (insulin) to <b>AKT1</b>. How many steps (interactions) does it take?": "Trouvez le plus court chemin de <b>INS</b> (insuline) à <b>AKT1</b>. Combien d'étapes (interactions) faut-il ?",
+  "Use <b>Path between two proteins</b> in the left panel, and keep “Ignore links supported only by text mining” ticked.": "Utilisez <b>Chemin entre deux protéines</b> dans le panneau de gauche, en laissant « Ignorer les liens issus uniquement de la fouille de textes » coché.",
+  "In the cell, insulin binds its receptor, which passes the signal through adaptor proteins such as IRS1 to the kinase AKT1; AKT1 then makes the cell take up sugar. A shortest path is a good guide, but not always the real signalling route: check the arrows and the evidence.":
+    "Dans la cellule, l'insuline se fixe à son récepteur, qui transmet le signal par des protéines adaptatrices comme IRS1 jusqu'à la kinase AKT1 ; AKT1 fait alors absorber du sucre à la cellule. Le plus court chemin est un bon guide, mais pas toujours la vraie voie de signalisation : vérifiez les flèches et les preuves.",
+  "Who controls p53?": "Qui contrôle p53 ?",
+  "Name one protein that <b>inhibits</b> p53 (TP53).": "Nommez une protéine qui <b>inhibe</b> p53 (TP53).",
+  "Open TP53. In its partner list, look for the badge <b>inhibited by</b> (effects come from the OmniPath database).": "Ouvrez TP53. Dans sa liste de partenaires, cherchez le badge <b>inhibée par</b> (les effets viennent de la base OmniPath).",
+  "The best known is <b>MDM2</b>: it tags p53 for destruction, which keeps p53 low in healthy cells. Drugs that block MDM2 (such as nutlins) are being tested to switch p53 back on in tumours.":
+    "La plus connue est <b>MDM2</b> : elle marque p53 pour destruction, ce qui maintient p53 à un niveau bas dans les cellules saines. Des médicaments qui bloquent MDM2 (comme les nutlines) sont testés pour réactiver p53 dans les tumeurs.",
+  "A whole pathway": "Une voie entière",
+  "Select the Reactome pathway <b>Signaling by Insulin receptor</b>. How many proteins on the map belong to it?": "Sélectionnez la voie Reactome <b>Signaling by Insulin receptor</b>. Combien de protéines de la carte en font partie ?",
+  "Clear the other filters, type “insulin” in the <b>Pathway</b> search box and pick it. The number appears above the protein list.": "Effacez les autres filtres, tapez « insulin » dans la recherche de <b>Voie</b> et choisissez-la. Le nombre s'affiche au-dessus de la liste des protéines.",
+  "A pathway is a series of steps with one purpose, here passing on the insulin signal. Its proteins are spread around the map but many interact directly: try the path finder with “Only through proteins of the selected pathway(s)”.":
+    "Une voie est une suite d'étapes avec un même but, ici transmettre le signal de l'insuline. Ses protéines sont réparties sur la carte, mais beaucoup interagissent directement : essayez la recherche de chemin avec « Seulement via les protéines des voies sélectionnées ».",
+  "Hunting for missing genes": "À la recherche de gènes manquants",
+  "Analyse the <b>example</b> gene list (the p53 pathway). Which protein <b>outside the list</b> is the strongest linker candidate?": "Analysez la liste de gènes <b>exemple</b> (la voie de p53). Quelle protéine <b>hors de la liste</b> est le meilleur candidat de liaison ?",
+  "Click <b>example</b> next to “Your gene list”. The report on the right ends with <b>Linker proteins</b>; the first row is the strongest candidate.": "Cliquez sur <b>exemple</b> à côté de « Votre liste de gènes ». Le rapport à droite se termine par <b>Protéines de liaison</b> ; la première ligne est le meilleur candidat.",
+  "Linker proteins touch more list members than expected from their number of partners. They are candidates a screen may have missed, but check them: big hubs can link almost anything.":
+    "Les protéines de liaison touchent plus de membres de la liste qu'attendu d'après leur nombre de partenaires. Ce sont des candidats qu'un criblage a pu manquer, mais vérifiez-les : les grands hubs peuvent relier presque tout.",
+  "Weigh the evidence": "Peser les preuves",
+  "How many of p53's partners are supported <b>only by text mining</b>?": "Combien de partenaires de p53 reposent <b>uniquement sur la fouille de textes</b> ?",
+  "Open TP53 and scan the partner list for the dashed <b>text mining only</b> badge. The Neighbourhood view can also hide these links.": "Ouvrez TP53 et parcourez la liste des partenaires à la recherche du badge pointillé <b>fouille de textes seulement</b>. La vue de voisinage peut aussi masquer ces liens.",
+  "Text-mining links come from names that appear together in papers, not from an experiment or a curated database. They can be right, but treat them as hypotheses until you have read the papers (button <b>Evidence</b>).":
+    "Les liens issus de la fouille de textes viennent de noms qui apparaissent ensemble dans des articles, pas d'une expérience ni d'une base de données vérifiée. Ils peuvent être justes, mais traitez-les comme des hypothèses tant que vous n'avez pas lu les articles (bouton <b>Preuves</b>).",
+  "Which of these proteins has the most interaction partners?": "Laquelle de ces protéines a le plus de partenaires d'interaction ?",
+  "Partners: {list}. The more partners, the closer to the centre of the map.": "Partenaires : {list}. Plus une protéine a de partenaires, plus elle est proche du centre de la carte.",
+  "What is a function of {g} ({d})?": "Quelle est une fonction de {g} ({d}) ?",
+  "{g}: {list}.": "{g} : {list}.",
+  "{g} ({d}) is linked to which kind of disease?": "À quel type de maladie {g} ({d}) est-elle liée ?",
+  "For example: {e}.": "Par exemple : {e}.",
+  "In which body system is {g} ({d}) especially active?": "Dans quel système du corps {g} ({d}) est-elle particulièrement active ?",
+  "{g} is enriched in: {t} (Human Protein Atlas).": "{g} est enrichie dans : {t} (Human Protein Atlas).",
+  "Which of these proteins interacts directly with {g} ({d})?": "Laquelle de ces protéines interagit directement avec {g} ({d}) ?",
+  "{a} and {b} interact (STRING confidence {c}). The other three are not direct partners.": "{a} et {b} interagissent (confiance STRING {c}). Les trois autres ne sont pas des partenaires directs.",
+  "Which Reactome pathway does {g} ({d}) take part in?": "À quelle voie Reactome {g} ({d}) participe-t-elle ?",
+  "{g} is part of {n} pathways, including: {list}.": "{g} fait partie de {n} voies, dont : {list}.",
+  "According to OmniPath, what does {a} do to {b}?": "D'après OmniPath, quel est l'effet de {a} sur {b} ?",
+  "activates it": "elle l'active", "inhibits it": "elle l'inhibe", "nothing: they only bind": "aucun : elles se lient seulement",
+  "{a} activates {b}. On the map this link is drawn with an arrow (→).": "{a} active {b}. Sur la carte, ce lien est dessiné avec une flèche (→).",
+  "{a} inhibits {b}. On the map this link is drawn with a bar (⊣).": "{a} inhibe {b}. Sur la carte, ce lien est dessiné avec une barre (⊣).",
+  "How many steps is the shortest path between {a} and {b}? (Ignore links supported only by text mining.)": "Combien d'étapes compte le plus court chemin entre {a} et {b} ? (Sans les liens issus uniquement de la fouille de textes.)",
+  "{d} steps, for example: {p}. Most proteins are only 3 to 5 steps apart: the network is a “small world”.": "{d} étapes, par exemple : {p}. La plupart des protéines ne sont qu'à 3 à 5 étapes les unes des autres : le réseau est un « petit monde ».",
   "That's it!": "C'est tout !",
-  "Replay this tour anytime with the <b>i</b> button. Use <b>Share</b> to copy a link to exactly what you see, and <b>⤓</b> (bottom right) to save the map as an image. Have fun exploring!":
-    "Relancez cette visite à tout moment avec le bouton <b>i</b>. Utilisez <b>Partager</b> pour copier un lien vers exactement ce que vous voyez, et <b>⤓</b> (en bas à droite) pour enregistrer la carte en image. Bonne exploration !",
+  "Replay this tour anytime with the <b>i</b> button. <b>View</b> changes how much detail is shown, and <b>Exercises & quiz</b> lets you test yourself on the map. Use <b>Share</b> to copy a link to exactly what you see, and <b>⤓</b> (bottom right) to save the map as an image. Have fun exploring!":
+    "Relancez cette visite à tout moment avec le bouton <b>i</b>. <b>Vue</b> règle la quantité de détails affichés, et <b>Exercices & quiz</b> permet de vous tester sur la carte. Utilisez <b>Partager</b> pour copier un lien vers exactement ce que vous voyez, et <b>⤓</b> (en bas à droite) pour enregistrer la carte en image. Bonne exploration !",
 };
 // category names from the data (functions, body systems, diseases, module labels)
 const FR_CAT = {
@@ -673,7 +815,7 @@ const num = (n) => Number(n).toLocaleString(LANG === "fr" ? "fr-CH" : "en-US");
   $("contactLink").href = "mailto:" + em; $("contactLink").textContent = em;
   if (LANG === "en") return;
   document.querySelectorAll("[data-t]").forEach((el) => {
-    const k = el.innerHTML.trim(); if (FR[k] != null) el.innerHTML = FR[k];
+    const k = el.innerHTML.trim().replace(/&amp;/g, "&"); if (FR[k] != null) el.innerHTML = FR[k];
   });
   document.querySelectorAll("[data-tp]").forEach((el) => { el.placeholder = tr(el.placeholder); });
   document.querySelectorAll("[data-tt]").forEach((el) => { el.title = tr(el.title); });
@@ -786,7 +928,9 @@ function init(data) {
   const fromLink = readHash();
   hashLock = false;
   let seen = false; try { seen = !!localStorage.getItem("tourSeen"); } catch (e) {}
-  if ((!seen && !fromLink) || wantTour) setTimeout(startTour, 700);   // first visit: show the guided tour (not when opening a shared link)
+  if (wantTour) setTimeout(startTour, 700);
+  else if (!LEVEL_SAVED && !fromLink) openLevel(true);   // first visit: choose a level, then the guided tour (not when opening a shared link)
+  else if (!seen && !fromLink) setTimeout(startTour, 700);
 }
 
 // ---------- filters
@@ -1135,23 +1279,23 @@ function select(i, fly) {
     ${p.t.length ? `<div class="note" style="margin-top:4px">${tr("Enriched in: ")}${p.t.map(esc).join(", ")}</div>` : ""}
     <h2>${tr("Disease involvement")}</h2>
     <div class="chips">${p.d.map((x) => `<button class="chip" data-d="${x}">${esc(trc(D.diseases[x]))}</button>`).join("") || `<span class="note">${tr("No known disease association")}</span>`}</div>
-    ${p.dz.length ? `<div class="note" style="margin-top:4px">${tr("Specific: ")}${p.dz.map(esc).join(", ")}</div>` : ""}
-    <h2>${tr("Drugs")} <span class="note">Open Targets</span></h2>
-    <div id="drugSection"><span class="note">${tr("Loading…")}</span></div>
-    <h2>${tr("Pathways (Reactome)")}</h2>
+    ${p.dz.length ? `<div class="note" style="margin-top:4px" data-lvl="2">${tr("Specific: ")}${p.dz.map(esc).join(", ")}</div>` : ""}
+    <section data-lvl="2"><h2>${tr("Drugs")} <span class="note">Open Targets</span></h2>
+    <div id="drugSection"><span class="note">${tr("Loading…")}</span></div></section>
+    <section data-lvl="2"><h2>${tr("Pathways (Reactome)")}</h2>
     <div class="chips">${p.pws.map((x) => `<button class="chip" data-pw="${x}" title="${esc(D.pathways[x][0])}">${esc(D.pathways[x][1])}</button>`).join("") || `<span class="note">${tr("Not in any Reactome pathway")}</span>`}</div>
-    ${p.pw.length ? `<div class="note" style="margin-top:4px">${tr("Most specific pathways shown; part of {n} pathways in total (including broader ones). Click one to filter the map.", { n: p.pw.length })}</div>` : ""}
+    ${p.pw.length ? `<div class="note" style="margin-top:4px">${tr("Most specific pathways shown; part of {n} pathways in total (including broader ones). Click one to filter the map.", { n: p.pw.length })}</div>` : ""}</section>
     <h2>${tr("About")}</h2>
     <div class="about">${esc(p.about)}</div>
     <div style="margin-top:6px">${p.acc ? `<a href="https://www.uniprot.org/uniprotkb/${esc(p.acc)}" target="_blank" rel="noopener">UniProt</a> · ` : ""}<a href="https://string-db.org/network/9606.${esc(p.ensp)}" target="_blank" rel="noopener">STRING</a> · <a href="https://www.proteinatlas.org/search/${esc(p.name)}" target="_blank" rel="noopener">Protein Atlas</a></div>
-    <h2>${tr("Protein domains (Pfam)")}</h2>
-    <div class="chips">${[...new Set(p.pf)].map((x) => `<a class="chip" href="https://www.ebi.ac.uk/interpro/entry/pfam/${esc(D.domains[x][0])}/" target="_blank" rel="noopener" title="${esc(D.domains[x][0])} · ${esc(D.domains[x][1])}">${esc(D.domains[x][2])}</a>`).join("") || `<span class="note">${tr("No Pfam domain annotated")}</span>`}</div>
-    <h2>${tr("Binding interfaces")} <span class="note">${tr("domain–domain contacts")}</span></h2>
-    <div id="ifSection"></div>
-    <h2>${tr("Partners' common domains")}</h2>
-    <div id="domSection"></div>
-    ${topF.length ? `<h2>${tr("Partners' functions")}</h2><div class="kv">${topF.map(([f, c]) => `<span>${c}</span><span>${esc(trc(D.functions[f]))}</span>`).join("")}</div>` : ""}
-    <h2>${tr("Interaction partners ({n})", { n: partners.length })} <span><span class="note">${tr("confidence")}</span> <button id="partnerCsv" title="${tr("Download partners as CSV")}">CSV</button></span></h2>
+    <section data-lvl="2"><h2>${tr("Protein domains (Pfam)")}</h2>
+    <div class="chips">${[...new Set(p.pf)].map((x) => `<a class="chip" href="https://www.ebi.ac.uk/interpro/entry/pfam/${esc(D.domains[x][0])}/" target="_blank" rel="noopener" title="${esc(D.domains[x][0])} · ${esc(D.domains[x][1])}">${esc(D.domains[x][2])}</a>`).join("") || `<span class="note">${tr("No Pfam domain annotated")}</span>`}</div></section>
+    <section data-lvl="3"><h2>${tr("Binding interfaces")} <span class="note">${tr("domain–domain contacts")}</span></h2>
+    <div id="ifSection"></div></section>
+    <section data-lvl="3"><h2>${tr("Partners' common domains")}</h2>
+    <div id="domSection"></div></section>
+    ${topF.length ? `<section data-lvl="2"><h2>${tr("Partners' functions")}</h2><div class="kv">${topF.map(([f, c]) => `<span>${c}</span><span>${esc(trc(D.functions[f]))}</span>`).join("")}</div></section>` : ""}
+    <h2>${tr("Interaction partners ({n})", { n: partners.length })} <span><span class="note">${tr("confidence")}</span> <button id="partnerCsv" data-lvl="2" title="${tr("Download partners as CSV")}">CSV</button></span></h2>
     <div id="partnersBox"></div>`;
   renderInterfaces(i); renderDomains(i); renderPartners(i);
   $("structSlot").appendChild($("structBox"));
@@ -1179,6 +1323,7 @@ function select(i, fly) {
   if (!$("nb").hidden) openNeighbourhood(i);
   refresh();
   writeHash();
+  practiceTick();
   if (fly) setTimeout(() => {
     const d = renderer.getNodeDisplayData(String(i));
     if (d) renderer.getCamera().animate({ x: d.x, y: d.y, ratio: Math.min(renderer.getCamera().ratio, 0.35) }, { duration: 500 });
@@ -1296,7 +1441,7 @@ function renderPartners(i) {
   $("partnersBox").innerHTML = (state.hi
       ? `<div id="domFilter"><span>${list.length} ${state.hi.label}</span><button class="btn" id="domClear">${tr("show all")}</button></div>` : "")
     + effSummary(i)
-    + `<table id="partners">${list.map(([j, w, e, k]) => `<tr data-i="${j}"><td><b>${esc(D.N[j].name)}</b><button class="cxbtn" data-ev="${j}" title="${tr("Why are these two proteins linked?")}">${tr("Evidence")}</button><button class="cxbtn" data-cx="${j}" title="${tr("Show a 3D structure of {a} with {b}", { a: esc(D.N[i].name), b: esc(D.N[j].name) })}">3D</button></td><td>${e || D.tmOnly.has(k) ? `<div>${effBadges(e)}${D.tmOnly.has(k) ? `<span class="tmb" title="${tr("No experiment or curated database records this link; it comes from text mining (the names often appear together in papers).")}">${tr("text mining only")}</span>` : ""}</div>` : ""}${esc(D.N[j].desc).slice(0, 38)}${iface(j)}</td><td class="n">${(w / 1000).toFixed(2)}</td></tr>`).join("")}</table>`;
+    + `<table id="partners">${list.map(([j, w, e, k]) => `<tr data-i="${j}"><td><b>${esc(D.N[j].name)}</b><button class="cxbtn" data-lvl="2" data-ev="${j}" title="${tr("Why are these two proteins linked?")}">${tr("Evidence")}</button><button class="cxbtn" data-cx="${j}" title="${tr("Show a 3D structure of {a} with {b}", { a: esc(D.N[i].name), b: esc(D.N[j].name) })}">3D</button></td><td>${e || D.tmOnly.has(k) ? `<div>${effBadges(e)}${D.tmOnly.has(k) ? `<span class="tmb" title="${tr("No experiment or curated database records this link; it comes from text mining (the names often appear together in papers).")}">${tr("text mining only")}</span>` : ""}</div>` : ""}${esc(D.N[j].desc).slice(0, 38)}${iface(j)}</td><td class="n">${(w / 1000).toFixed(2)}</td></tr>`).join("")}</table>`;
   $("partners").onclick = (e) => {
     if (e.target.closest("a")) return;
     const cx = e.target.closest("[data-cx]"); if (cx) { showComplex(i, +cx.dataset.cx); return; }
@@ -1979,6 +2124,7 @@ function readHash() {
   const h = new URLSearchParams(location.hash.slice(1));
   if (![...h.keys()].length) return false;
   hashLock = true;
+  if (LEVEL < 2 && (h.get("genes") || h.get("path") || h.get("pw"))) { setLevel(2, false); toast(tr("Showing more sections, as this link needs them")); }
   const pick = (key, names) => (h.get(key) || "").split("|").map((n) => names.indexOf(n)).filter((x) => x >= 0);
   state.funcs = pick("f", D.functions); state.sys = pick("s", D.systems); state.dis = pick("d", D.diseases);
   state.pw = pick("pw", D.pathways.map((x) => x[0]));
@@ -2051,10 +2197,7 @@ function showListReport() {
     while (st.length) { const v = st.pop(); size++; D.adj[v].forEach(([j]) => { if (L.idx.has(j) && !seen.has(j)) { seen.add(j); st.push(j); } }); }
     largest = Math.max(largest, size); });
   // linker proteins: outside the list, touching several list members more than chance
-  const touch = new Map();
-  mem.forEach((i) => D.adj[i].forEach(([j]) => { if (!L.idx.has(j)) touch.set(j, (touch.get(j) || 0) + 1); }));
-  const linkers = [...touch].filter(([, k]) => k >= 2)
-    .map(([j, k]) => ({ j, k, p: hyperTail(k, D.N[j].deg, n, D.N.length) })).sort((a, b) => a.p - b.p || b.k - a.k).slice(0, 8);
+  const linkers = listLinkers(L.idx).slice(0, 8);
   const sections = [["Over-represented functions", "f", D.functions], ["Over-represented body systems", "s", D.systems], ["Over-represented diseases", "d", D.diseases], ["Over-represented pathways", "pw", D.pwNames]]
     .map(([t, f, names]) => [t, enrichSet(mem, f, names), names]);
   const domRows = enrichSet(mem, "pf", D.domains.map((d) => d[2]));
@@ -2213,10 +2356,10 @@ const TOUR = [
     text: "Type a gene symbol (<i>INS</i>), a protein name (<i>insulin</i>) or a synonym (<i>p53</i>, <i>beta-actin</i>). Use ↑/↓ and Enter, or click a suggestion.",
     before: async () => { select(null); const s = $("search"); s.value = "insulin"; s.dispatchEvent(new Event("input")); await wait(150); },
     after: () => { $("search").value = ""; $("suggest").innerHTML = ""; } },
-  { el: () => $("geneInput"), title: "Analyse your own gene list",
+  { lvl: 2, el: () => $("geneInput"), title: "Analyse your own gene list",
     text: "Paste genes from an experiment or a paper (or click <b>example</b>). They light up on the map, and the right panel tells you how connected they are and which functions, diseases and domains they share. It also suggests <b>linker proteins</b> you may have missed.",
     before: async () => { select(null); $("geneInput").scrollIntoView({ block: "center" }); } },
-  { el: () => $("pathFrom").closest(".search-wrap"), title: "Path between two proteins",
+  { lvl: 2, el: () => $("pathFrom").closest(".search-wrap"), title: "Path between two proteins",
     text: "Pick two proteins to see the shortest chain of interactions linking them, drawn on the map, with the confidence of each link and alternative routes.",
     before: async () => { $("pathFrom").scrollIntoView({ block: "center" }); } },
   { el: () => $("right"), title: "The protein panel",
@@ -2225,19 +2368,19 @@ const TOUR = [
   { el: () => $("structBox"), title: "3D structure",
     text: "The <b>AlphaFold</b> predicted model is coloured by confidence (blue = reliable, orange = low confidence, often floppy regions). The <b>PDB</b> tab shows the best experimental structure. Drag to rotate, scroll to zoom.",
     before: async () => { await demoProtein(); $("structBox").scrollIntoView({ block: "center" }); } },
-  { el: () => $("ifSection"), title: "How it binds its partners",
+  { lvl: 3, el: () => $("ifSection"), title: "How it binds its partners",
     text: "<b>Binding interfaces</b> lists which of the protein's domains contacts which domain types on its partners, based on contacts seen in solved 3D structures. Click a row to highlight those partners.",
     before: async () => { await demoProtein(); $("ifSection").scrollIntoView({ block: "center" }); } },
-  { el: () => $("domSection"), title: "What its partners have in common",
+  { lvl: 3, el: () => $("domSection"), title: "What its partners have in common",
     text: "Domains that occur <b>more often among the partners than among all proteins</b>, with how many partners carry them and how many times more common they are than usual. Click a row to see those partners.",
     before: async () => { await demoProtein(); $("domSection").scrollIntoView({ block: "center" }); } },
   { el: () => $("partnersBox"), title: "Interaction partners",
     text: "All partners, sorted by confidence. Where it is known, a badge says whether the protein <b>activates</b> or <b>inhibits</b> the partner (or is activated / inhibited by it); on the map these links get arrows (→ activation, ⊣ inhibition). Click a name to jump to that protein. The <b>3D</b> button shows the two proteins together.",
     before: async () => { await demoProtein(); $("partnersBox").scrollIntoView({ block: "start" }); } },
-  { el: () => $("drugSection"), title: "Medicines and mutations",
+  { lvl: 2, el: () => $("drugSection"), title: "Medicines and mutations",
     text: "<b>Drugs</b> lists approved medicines and clinical-trial candidates that act on the protein (Open Targets). On the AlphaFold structure you can also switch on <b>known disease mutations</b>, shown as magenta balls.",
     before: async () => { await demoProtein(); await wait(600); $("drugSection").scrollIntoView({ block: "center" }); } },
-  { el: () => $("nbBtn"), title: "Neighbourhood and evidence",
+  { lvl: 2, el: () => $("nbBtn"), title: "Neighbourhood and evidence",
     text: "<b>Neighbourhood view</b> draws the protein with its partners and the links between them, with activation and inhibition arrows. In the partner list, <b>Evidence</b> shows why a link exists: the kinds of evidence, the experiments and the papers. Links supported only by text mining are flagged.",
     before: async () => { await demoProtein(); $("right").scrollTop = 0; } },
   { el: () => $("structBox"), title: "Two proteins together",
@@ -2249,33 +2392,33 @@ const TOUR = [
   { el: () => $("disList"), title: "Body systems and diseases",
     text: "The <b>Body system</b> and <b>Disease</b> lists work the same way. Combining lists narrows the selection: here, proteins linked to <b>Cancer</b> that are also active in the <b>Immune & blood</b> system.",
     before: async () => { select(null); resetFilters(); state.dis = [D.diseases.indexOf("Cancer")]; state.sys = [D.systems.indexOf("Immune & blood")]; state.last = "dis"; recompute(); $("disList").scrollIntoView({ block: "center" }); } },
-  { el: () => $("pwSearch").closest(".search-wrap"), title: "Pathways",
+  { lvl: 2, el: () => $("pwSearch").closest(".search-wrap"), title: "Pathways",
     text: "Search a <b>Reactome pathway</b> (here: <i>Signaling by Insulin receptor</i>) to light up its proteins. The path finder can also be told to stay inside the selected pathway, so routes follow real signalling chains.",
     before: async () => { select(null); resetFilters(); state.pw = [D.pwNames.indexOf("Signaling by Insulin receptor")].filter((x) => x >= 0); state.last = "pw"; recompute(); $("pwSearch").scrollIntoView({ block: "center" }); } },
   { el: () => $("matches"), title: "The matching proteins",
     text: "The matching proteins are listed here, most connected first. Click one to open it. Each list has a <b>clear</b> button, and the display options above let you hide non-matching proteins or set a minimum number of partners.",
     before: async () => { $("matches").scrollIntoView({ block: "center" }); } },
   { el: () => $("tourBtn"), title: "That's it!",
-    text: "Replay this tour anytime with the <b>i</b> button. Use <b>Share</b> to copy a link to exactly what you see, and <b>⤓</b> (bottom right) to save the map as an image. Have fun exploring!",
+    text: "Replay this tour anytime with the <b>i</b> button. <b>View</b> changes how much detail is shown, and <b>Exercises & quiz</b> lets you test yourself on the map. Use <b>Share</b> to copy a link to exactly what you see, and <b>⤓</b> (bottom right) to save the map as an image. Have fun exploring!",
     before: async () => { resetFilters(); $("left").scrollTop = 0; } },
 ];
-let tourI = -1;
-function startTour() { if (!D) return; tourI = -1; ["tourBlock", "tourSpot", "tourCard"].forEach((id) => ($(id).hidden = false)); goTour(0); }
+let tourI = -1, TS = TOUR;   // TS: the steps shown at the current level
+function startTour() { if (!D) return; TS = TOUR.filter((st) => (st.lvl || 1) <= LEVEL); closePractice(); closeLevel(); tourI = -1; ["tourBlock", "tourSpot", "tourCard"].forEach((id) => ($(id).hidden = false)); goTour(0); }
 function endTour() {
-  if (TOUR[tourI] && TOUR[tourI].after) TOUR[tourI].after();
+  if (TS[tourI] && TS[tourI].after) TS[tourI].after();
   tourI = -1; ["tourBlock", "tourSpot", "tourCard"].forEach((id) => ($(id).hidden = true));
   try { localStorage.setItem("tourSeen", "1"); } catch (e) {}
   resetFilters(); select(null); $("left").scrollTop = 0; resetView();
 }
 async function goTour(k) {
-  if (k < 0 || k >= TOUR.length) return endTour();
-  if (TOUR[tourI] && TOUR[tourI].after) TOUR[tourI].after();
+  if (k < 0 || k >= TS.length) return endTour();
+  if (TS[tourI] && TS[tourI].after) TS[tourI].after();
   tourI = k;
-  const st = TOUR[k];
-  $("tourCard").innerHTML = `<div class="step">${tr("Step {k} of {n}", { k: k + 1, n: TOUR.length })}</div><h3>${tr(st.title)}</h3><p>${tr(st.text)}</p>`
+  const st = TS[k];
+  $("tourCard").innerHTML = `<div class="step">${tr("Step {k} of {n}", { k: k + 1, n: TS.length })}</div><h3>${tr(st.title)}</h3><p>${tr(st.text)}</p>`
     + `<div class="nav"><button class="btn skip" data-t="skip">${tr("Skip tour")}</button>${k ? `<button class="btn" data-t="back">${tr("Back")}</button>` : ""}`
-    + `<button class="btn primary" data-t="next">${tr(k === TOUR.length - 1 ? "Finish" : k ? "Next" : "Start tour")}</button></div>`
-    + `<div class="dots">${TOUR.map((_, j) => `<i class="${j === k ? "on" : ""}"></i>`).join("")}</div>`;
+    + `<button class="btn primary" data-t="next">${tr(k === TS.length - 1 ? "Finish" : k ? "Next" : "Start tour")}</button></div>`
+    + `<div class="dots">${TS.map((_, j) => `<i class="${j === k ? "on" : ""}"></i>`).join("")}</div>`;
   if (st.before) await st.before();
   if (tourI !== k) return;
   await wait(350);   // let panels open and scrolling settle before measuring
@@ -2284,7 +2427,7 @@ async function goTour(k) {
 }
 function placeTour() {
   if (tourI < 0) return;
-  const st = TOUR[tourI], el = st.el && st.el(), spot = $("tourSpot"), card = $("tourCard");
+  const st = TS[tourI], el = st.el && st.el(), spot = $("tourSpot"), card = $("tourCard");
   const W = innerWidth, H = innerHeight, cw = card.offsetWidth, ch = card.offsetHeight, gap = 14;
   if (!el || !el.getClientRects().length) {
     spot.className = "none"; Object.assign(spot.style, { left: W / 2 + "px", top: H / 2 + "px", width: "0px", height: "0px" });
@@ -2364,6 +2507,265 @@ function closeCoverage() { $("cov").hidden = true; }
 $("covLink").onclick = (e) => { e.preventDefault(); if (D) openCoverage(); };
 $("cov").addEventListener("click", (e) => { if (e.target.id === "cov") closeCoverage(); });
 addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("cov").hidden) { e.stopImmediatePropagation(); closeCoverage(); } }, true);
+
+// ---------- expertise level: 1 beginner, 2 student, 3 expert (shows every section). Elements tagged data-lvl="2|3" hide below that level.
+const LEVELS = [null,
+  { name: "Beginner", text: "New to biology or to proteins. A simple view: search, filters by function, body system and disease, and the main facts about each protein.",
+    hides: "Hidden: gene lists, paths, pathways, drugs, domains and statistics." },
+  { name: "Student", text: "You have studied some biology. Adds paths between proteins, gene-list analysis, pathways, drugs, protein domains and the evidence behind each interaction.",
+    hides: "Hidden: binding interfaces, domain statistics and mutation-sensitivity colours." },
+  { name: "Expert", text: "Researcher or advanced student. Every section and every option.", hides: "Nothing hidden." }];
+let LEVEL_SAVED = false;
+let LEVEL = (() => { let v = 0; try { v = +localStorage.getItem("level"); } catch (e) {} if (v >= 1 && v <= 3) { LEVEL_SAVED = true; return v; } return 3; })();
+function setLevel(l, save = true) {
+  LEVEL = l; document.body.dataset.level = l;
+  if (save) { LEVEL_SAVED = true; try { localStorage.setItem("level", l); } catch (e) {} }
+  $("levelBtn").innerHTML = tr("View: <b>{name}</b>", { name: tr(LEVELS[l].name) }) + " ▾";
+  if (!$("practice").hidden) renderPractice();
+  if (renderer) setTimeout(() => renderer.resize(), 0);
+}
+function openLevel(first) {
+  $("lvl").innerHTML = `<div class="card">
+    ${first ? "" : `<button class="btn x" id="lvlClose" title="${tr("Close")}" aria-label="${tr("Close")}">✕</button>`}
+    <h2 id="lvlTitle">${tr(first ? "Welcome! How familiar are you with biology?" : "How much detail do you want?")}</h2>
+    <p>${tr("Pick a view. Beginners see the essentials; experts see every section. You can change this anytime with the <b>View</b> button at the top left.")}</p>
+    <div class="lvopts">${[1, 2, 3].map((l) => `<button class="lvopt ${!first && l === LEVEL ? "on" : ""}" data-l="${l}"><b>${tr(LEVELS[l].name)}</b>${tr(LEVELS[l].text)}<small>${tr(LEVELS[l].hides)}</small></button>`).join("")}</div>
+  </div>`;
+  $("lvl").hidden = false;
+  $("lvl").querySelectorAll("[data-l]").forEach((b) => b.onclick = () => {
+    setLevel(+b.dataset.l); closeLevel();
+    let seen = false; try { seen = !!localStorage.getItem("tourSeen"); } catch (e) {}
+    if (first && !seen) setTimeout(startTour, 300);
+  });
+  if ($("lvlClose")) $("lvlClose").onclick = closeLevel;
+  ($("lvl").querySelector(".lvopt.on") || $("lvl").querySelector(".lvopt")).focus();
+}
+function closeLevel() { $("lvl").hidden = true; }
+$("levelBtn").onclick = () => openLevel(false);
+$("lvl").addEventListener("click", (e) => { if (e.target.id === "lvl" && $("lvlClose")) closeLevel(); });
+addEventListener("keydown", (e) => { if (e.key === "Escape" && !$("lvl").hidden && $("lvlClose")) { e.stopImmediatePropagation(); closeLevel(); } }, true);
+
+// ---------- exercises (tasks done on the map, checked against the data) and a quiz generated from the data
+const rndOf = (a) => a[Math.floor(Math.random() * a.length)];
+const shuffle = (a) => { for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+function hopPath(a, b) {   // shortest path ignoring text-mining-only links, as the path finder does by default
+  const par = new Int32Array(D.N.length).fill(-1); par[a] = a; const q = [a];
+  for (let h = 0; h < q.length; h++) { const v = q[h]; if (v === b) break;
+    for (const [j, , , k] of D.adj[v]) if (par[j] < 0 && !D.tmOnly.has(k)) { par[j] = v; q.push(j); } }
+  if (par[b] < 0) return null;
+  const p = [b]; while (p[0] !== a) p.unshift(par[p[0]]); return p;
+}
+function listLinkers(set) {   // proteins outside the set touching several members, more than chance (as in the gene list report)
+  const touch = new Map();
+  set.forEach((i) => D.adj[i].forEach(([j]) => { if (!set.has(j)) touch.set(j, (touch.get(j) || 0) + 1); }));
+  return [...touch].filter(([, k]) => k >= 2).map(([j, k]) => ({ j, k, p: hyperTail(k, D.N[j].deg, set.size, D.N.length) }))
+    .sort((a, b) => a.p - b.p || b.k - a.k);
+}
+const nameAnswer = (txt) => { const i = nameToIdx(txt.trim()); return i >= 0 ? D.N[i].name : txt.trim().toUpperCase(); };
+const EX = [
+  { id: "find", lvl: 1, title: "Find a protein", auto: true,
+    task: "Use the search box to find <b>insulin</b> and open it.",
+    hint: "Type “insulin” in the search box at the top left and pick <b>INS</b> from the suggestions.",
+    check: () => state.selected === idxOf("INS"),
+    learn: () => tr("Insulin is the hormone that lowers blood sugar. It has only {n} partners, so it sits far from the centre: proteins with many partners sit in the middle of the map.", { n: D.N[idxOf("INS")].deg }) },
+  { id: "hub", lvl: 1, title: "A hub protein",
+    task: "How many interaction partners does <b>p53</b> (gene TP53) have?",
+    hint: "Search for p53, open it and look at <b>Connectivity</b> in the right panel.",
+    num: () => D.N[idxOf("TP53")].deg,
+    learn: () => tr("p53 is one of the most connected proteins (rank #{r} of {N}). It is called the “guardian of the genome”: it stops damaged cells from dividing. Very connected proteins like this are called <b>hubs</b>.", { r: idxOf("TP53") + 1, N: num(D.N.length) }) },
+  { id: "filter", lvl: 1, title: "Combine filters",
+    task: "Show only proteins that are <b>kinases</b> and linked to <b>cancer</b>. How many proteins match?",
+    hint: "Tick <b>Kinase</b> under Function and <b>Cancer</b> under Disease. The number appears above the list of proteins.",
+    num: () => { const K = D.functions.indexOf("Kinase"), C = D.diseases.indexOf("Cancer"); return D.N.filter((p) => p.f.includes(K) && p.d.includes(C)).length; },
+    learn: () => tr("Kinases switch other proteins on or off by attaching a phosphate group. Many cancers are driven by over-active kinases, so many modern cancer drugs are kinase inhibitors.") },
+  { id: "disease", lvl: 1, title: "A disease gene",
+    task: "Open <b>HBB</b> (haemoglobin subunit beta). Which disease group is it linked to?",
+    hint: "Search for HBB and look at <b>Disease involvement</b> in the right panel.",
+    choice: () => ({ right: "Blood disorders (anemia, bleeding)", wrong: ["Diabetes", "Deafness", "Epilepsy"] }),
+    learn: () => tr("Haemoglobin carries oxygen in red blood cells. Mutations in HBB cause sickle cell disease and beta-thalassaemia, two of the most common inherited diseases worldwide.") },
+  { id: "path", lvl: 2, title: "From hormone to signal",
+    task: "Find the shortest path from <b>INS</b> (insulin) to <b>AKT1</b>. How many steps (interactions) does it take?",
+    hint: "Use <b>Path between two proteins</b> in the left panel, and keep “Ignore links supported only by text mining” ticked.",
+    num: () => hopPath(idxOf("INS"), idxOf("AKT1")).length - 1,
+    learn: () => tr("In the cell, insulin binds its receptor, which passes the signal through adaptor proteins such as IRS1 to the kinase AKT1; AKT1 then makes the cell take up sugar. A shortest path is a good guide, but not always the real signalling route: check the arrows and the evidence.") },
+  { id: "inhib", lvl: 2, title: "Who controls p53?",
+    task: "Name one protein that <b>inhibits</b> p53 (TP53).",
+    hint: "Open TP53. In its partner list, look for the badge <b>inhibited by</b> (effects come from the OmniPath database).",
+    name: () => { const i = idxOf("TP53"); return D.adj[i].filter(([, , e]) => e & 8).map(([j]) => D.N[j].name); },
+    learn: () => tr("The best known is <b>MDM2</b>: it tags p53 for destruction, which keeps p53 low in healthy cells. Drugs that block MDM2 (such as nutlins) are being tested to switch p53 back on in tumours.") },
+  { id: "pathway", lvl: 2, title: "A whole pathway",
+    task: "Select the Reactome pathway <b>Signaling by Insulin receptor</b>. How many proteins on the map belong to it?",
+    hint: "Clear the other filters, type “insulin” in the <b>Pathway</b> search box and pick it. The number appears above the protein list.",
+    num: () => D.pwSize[D.pwNames.indexOf("Signaling by Insulin receptor")],
+    learn: () => tr("A pathway is a series of steps with one purpose, here passing on the insulin signal. Its proteins are spread around the map but many interact directly: try the path finder with “Only through proteins of the selected pathway(s)”.") },
+  { id: "linker", lvl: 3, title: "Hunting for missing genes",
+    task: "Analyse the <b>example</b> gene list (the p53 pathway). Which protein <b>outside the list</b> is the strongest linker candidate?",
+    hint: "Click <b>example</b> next to “Your gene list”. The report on the right ends with <b>Linker proteins</b>; the first row is the strongest candidate.",
+    name: () => { const set = new Set(EXAMPLE_GENES.split(" ").map(nameToIdx).filter((x) => x >= 0)); const l = listLinkers(set); return l.length ? [D.N[l[0].j].name] : []; },
+    learn: () => tr("Linker proteins touch more list members than expected from their number of partners. They are candidates a screen may have missed, but check them: big hubs can link almost anything.") },
+  { id: "tm", lvl: 3, title: "Weigh the evidence",
+    task: "How many of p53's partners are supported <b>only by text mining</b>?",
+    hint: "Open TP53 and scan the partner list for the dashed <b>text mining only</b> badge. The Neighbourhood view can also hide these links.",
+    num: () => D.adj[idxOf("TP53")].filter(([, , , k]) => D.tmOnly.has(k)).length,
+    learn: () => tr("Text-mining links come from names that appear together in papers, not from an experiment or a curated database. They can be right, but treat them as hypotheses until you have read the papers (button <b>Evidence</b>).") },
+];
+const PR = { tab: "ex", ex: null, res: null, tries: 0, opts: null, q: null, qa: null, score: [0, 0] };
+let exDone = new Set(); try { exDone = new Set(JSON.parse(localStorage.getItem("exDone") || "[]")); } catch (e) {}
+function markDone(id) { exDone.add(id); try { localStorage.setItem("exDone", JSON.stringify([...exDone])); } catch (e) {} }
+function openPractice() { if (!D) return; $("practice").hidden = false; renderPractice(); }
+function closePractice() { $("practice").hidden = true; }
+$("practiceBtn").onclick = () => ($("practice").hidden ? openPractice() : closePractice());
+function exAnswerText(x) {
+  if (x.num) return num(x.num());
+  if (x.name) { const n = x.name(); return n.slice(0, 6).join(", ") + (n.length > 6 ? ", …" : ""); }
+  if (x.choice) return trc(x.choice().right);
+  return tr(x.hint);
+}
+function renderPractice() {
+  const el = $("practice"), lv = (l) => tr(LEVELS[l].name);
+  let h = `<button class="btn x" id="prClose" title="${tr("Close")}" aria-label="${tr("Close")}">✕</button>
+    <div class="tabs"><button data-tab="ex" class="${PR.tab === "ex" ? "on" : ""}">${tr("Exercises")}</button><button data-tab="quiz" class="${PR.tab === "quiz" ? "on" : ""}">${tr("Quiz")}</button></div>`;
+  if (PR.tab === "ex" && PR.ex == null) {
+    const list = EX.filter((x) => x.lvl <= LEVEL), more = EX.length - list.length;
+    h += `<p>${tr("Short tasks to do on the map. Your answers are checked against the data.")} <span class="note">${tr("{d} of {n} done", { d: list.filter((x) => exDone.has(x.id)).length, n: list.length })}</span></p>
+      <ul class="exl">${list.map((x) => `<li data-ex="${EX.indexOf(x)}"><span class="${exDone.has(x.id) ? "ok" : "note"}">${exDone.has(x.id) ? "✓" : "○"}</span><span>${tr(x.title)}</span><span class="lv">${lv(x.lvl)}</span></li>`).join("")}</ul>`
+      + (more ? `<p class="note">${tr("{n} more exercises in a more detailed view.", { n: more })} <a href="#" id="prLevel">${tr("Change view")}</a></p>` : "");
+  } else if (PR.tab === "ex") {
+    const x = EX[PR.ex], list = EX.filter((y) => y.lvl <= LEVEL), k = list.indexOf(x);
+    h += `<div class="meta">${tr("Exercise {k} of {n}", { k: k + 1, n: list.length })} · ${lv(x.lvl)}</div><h3>${tr(x.title)}</h3><p>${tr(x.task)}</p>`;
+    if (x.choice) h += `<div class="qopts">${PR.opts.map((o, j) => `<button class="qopt ${PR.res && o === x.choice().right ? "right" : PR.res === false && PR.pickd === j ? "wrong" : ""}" data-o="${j}" ${PR.res ? "disabled" : ""}>${esc(trc(o))}</button>`).join("")}</div>`;
+    else if (x.num || x.name) h += `<div class="actions"><input type="text" id="prIn" autocomplete="off" placeholder="${tr(x.num ? "Your answer (a number)" : "A gene name, e.g. ABC1")}" ${PR.res ? "disabled" : ""} style="flex:1;width:auto"><button class="btn primary" id="prCheck" ${PR.res ? "disabled" : ""}>${tr("Check")}</button></div>`;
+    else h += `<div class="actions"><button class="btn primary" id="prCheck" ${PR.res ? "disabled" : ""}>${tr("Check")}</button></div>`;
+    if (!PR.res) h += `<details><summary>${tr("Hint")}</summary>${tr(x.hint)}</details>`;
+    if (PR.res === true || PR.res === "shown") h += `<div class="fb ${PR.res === true ? "good" : "bad"}"><b>${PR.res === true ? tr("Correct!") : tr("Answer: {a}", { a: esc(exAnswerText(x)) })}</b><div class="learn">${x.learn()}</div></div>`;
+    else if (PR.res === false) h += `<div class="fb bad">${tr(x.check ? "Not yet. Follow the hint, then press Check again." : "Not quite. Try again, or use the hint.")}</div>`;
+    const next = list[k + 1];
+    h += `<div class="actions"><button class="btn" id="prList">← ${tr("All exercises")}</button>`
+      + (PR.res === false && PR.tries >= 2 && !x.check ? `<button class="btn" id="prShow">${tr("Show answer")}</button>` : "")
+      + (next && (PR.res === true || PR.res === "shown") ? `<button class="btn primary" id="prNext">${tr("Next exercise")} →</button>` : "") + `</div>`;
+  } else {
+    if (!PR.q) PR.q = makeQuestion();
+    const q = PR.q;
+    h += `<span class="score">${tr("Score: {a} / {b}", { a: PR.score[0], b: PR.score[1] })}</span><div class="meta">${tr("Quiz")} · ${lv(LEVEL)}</div>
+      <p style="color:var(--ink)">${q.q}</p>
+      <div class="qopts">${q.opts.map((o, j) => `<button class="qopt ${PR.qa != null && o.ok ? "right" : PR.qa === j ? "wrong" : ""}" data-qa="${j}" ${PR.qa != null ? "disabled" : ""}>${o.t}</button>`).join("")}</div>`;
+    if (PR.qa != null) h += `<div class="fb ${q.opts[PR.qa].ok ? "good" : "bad"}"><b>${tr(q.opts[PR.qa].ok ? "Correct!" : "Not this time.")}</b><div class="learn">${q.explain}</div></div>
+      <div class="actions">${q.show ? `<button class="btn" id="qShow">${tr("Show on map")}</button>` : ""}<button class="btn primary" id="qNext">${tr("Next question")} →</button></div>`;
+    else h += `<p class="note">${tr("Tip: you may use the map to find the answer.")}</p>`;
+  }
+  el.innerHTML = h;
+  $("prClose").onclick = closePractice;
+  el.querySelectorAll("[data-tab]").forEach((b) => b.onclick = () => { PR.tab = b.dataset.tab; renderPractice(); });
+  el.querySelectorAll("[data-ex]").forEach((li) => li.onclick = () => openExercise(+li.dataset.ex));
+  if ($("prLevel")) $("prLevel").onclick = (e) => { e.preventDefault(); openLevel(false); };
+  if ($("prList")) $("prList").onclick = () => { PR.ex = null; renderPractice(); };
+  if ($("prNext")) $("prNext").onclick = () => { const list = EX.filter((y) => y.lvl <= LEVEL); openExercise(EX.indexOf(list[list.indexOf(EX[PR.ex]) + 1])); };
+  if ($("prShow")) $("prShow").onclick = () => { PR.res = "shown"; renderPractice(); };
+  if ($("prCheck")) $("prCheck").onclick = checkExercise;
+  if ($("prIn")) { $("prIn").onkeydown = (e) => { if (e.key === "Enter") checkExercise(); }; if (PR.res == null || PR.res === false) $("prIn").focus(); }
+  el.querySelectorAll("[data-o]").forEach((b) => b.onclick = () => { PR.pickd = +b.dataset.o; checkExercise(); });
+  el.querySelectorAll("[data-qa]").forEach((b) => b.onclick = () => {
+    PR.qa = +b.dataset.qa; PR.score[1]++; if (PR.q.opts[PR.qa].ok) PR.score[0]++; renderPractice(); });
+  if ($("qNext")) $("qNext").onclick = () => { PR.q = null; PR.qa = null; renderPractice(); };
+  if ($("qShow")) $("qShow").onclick = () => PR.q.show();
+}
+function openExercise(k) {
+  const x = EX[k];
+  PR.ex = k; PR.res = null; PR.tries = 0; PR.pickd = null;
+  PR.opts = x.choice ? shuffle([x.choice().right, ...x.choice().wrong]) : null;
+  renderPractice();
+}
+function checkExercise() {
+  const x = EX[PR.ex]; let ok;
+  if (x.check) ok = x.check();
+  else if (x.choice) ok = PR.opts[PR.pickd] === x.choice().right;
+  else {
+    const v = $("prIn").value.trim(); if (!v) return;
+    ok = x.num ? parseInt(v.replace(/[^\d-]/g, ""), 10) === x.num() : x.name().includes(nameAnswer(v));
+  }
+  PR.tries++; PR.res = ok;
+  if (ok) markDone(x.id);
+  const keep = $("prIn") ? $("prIn").value : "";
+  renderPractice();
+  if ($("prIn")) $("prIn").value = keep;
+}
+function practiceTick() {   // called when the map state changes: completes "do this on the map" exercises without pressing Check
+  if ($("practice").hidden || PR.tab !== "ex" || PR.ex == null || PR.res === true) return;
+  const x = EX[PR.ex];
+  if (x.auto && x.check()) { PR.res = true; markDone(x.id); renderPractice(); }
+}
+// quiz questions, generated from the data; the pool favours well-studied (well-connected) proteins
+const qPool = () => Math.floor(Math.random() * Math.min(1500, D.N.length));
+const gl = (i) => `<b>${esc(D.N[i].name)}</b>`;
+const showProt = (i) => () => select(i, true);
+let effEdges = null;
+const QGEN = [
+  { lvl: 1, make() {
+    const ids = new Set(); while (ids.size < 4) ids.add(qPool());
+    const a = [...ids]; if (new Set(a.map((i) => D.N[i].deg)).size < 4) return null;
+    const best = a.reduce((x, y) => (D.N[x].deg > D.N[y].deg ? x : y));
+    return { q: tr("Which of these proteins has the most interaction partners?"),
+      opts: a.map((i) => ({ t: `${gl(i)} <span class="note">${esc(D.N[i].desc.slice(0, 48))}</span>`, ok: i === best })),
+      explain: tr("Partners: {list}. The more partners, the closer to the centre of the map.", { list: a.slice().sort((x, y) => D.N[y].deg - D.N[x].deg).map((i) => `${esc(D.N[i].name)} ${D.N[i].deg}`).join(", ") }),
+      show: showProt(best) }; } },
+  { lvl: 1, make() {
+    const i = qPool(), p = D.N[i]; if (!p.f.length) return null;
+    const right = rndOf(p.f), wrong = shuffle(D.functions.map((_, x) => x).filter((x) => !p.f.includes(x))).slice(0, 3);
+    return { q: tr("What is a function of {g} ({d})?", { g: gl(i), d: esc(p.desc) }),
+      opts: shuffle([right, ...wrong]).map((x) => ({ t: esc(trc(D.functions[x])), ok: x === right })),
+      explain: tr("{g}: {list}.", { g: esc(p.name), list: p.f.map((x) => esc(trc(D.functions[x]))).join(", ") }), show: showProt(i) }; } },
+  { lvl: 1, make() {
+    const generic = new Set(["Any inherited disease", "Target of FDA-approved drugs"].map((x) => D.diseases.indexOf(x)));
+    const i = qPool(), p = D.N[i], mine = p.d.filter((x) => !generic.has(x)); if (!mine.length) return null;
+    const right = rndOf(mine), wrong = shuffle(D.diseases.map((_, x) => x).filter((x) => !generic.has(x) && !p.d.includes(x))).slice(0, 3);
+    return { q: tr("{g} ({d}) is linked to which kind of disease?", { g: gl(i), d: esc(p.desc) }),
+      opts: shuffle([right, ...wrong]).map((x) => ({ t: esc(trc(D.diseases[x])), ok: x === right })),
+      explain: tr("{g}: {list}.", { g: esc(p.name), list: mine.map((x) => esc(trc(D.diseases[x]))).join(", ") }) + (p.dz.length ? " " + tr("For example: {e}.", { e: p.dz.slice(0, 3).map(esc).join(", ") }) : ""),
+      show: showProt(i) }; } },
+  { lvl: 1, make() {
+    const ubi = D.systems.indexOf("Ubiquitous (all tissues)"), i = qPool(), p = D.N[i];
+    if (!p.s.length || p.s.includes(ubi)) return null;
+    const right = rndOf(p.s), wrong = shuffle(D.systems.map((_, x) => x).filter((x) => x !== ubi && !p.s.includes(x))).slice(0, 3);
+    return { q: tr("In which body system is {g} ({d}) especially active?", { g: gl(i), d: esc(p.desc) }),
+      opts: shuffle([right, ...wrong]).map((x) => ({ t: esc(trc(D.systems[x])), ok: x === right })),
+      explain: tr("{g} is enriched in: {t} (Human Protein Atlas).", { g: esc(p.name), t: p.t.map(esc).join(", ") || p.s.map((x) => esc(trc(D.systems[x]))).join(", ") }), show: showProt(i) }; } },
+  { lvl: 2, make() {
+    const i = qPool(); if (D.N[i].deg < 4) return null;
+    const mine = new Set(D.adj[i].map(([j]) => j)), [j, w] = rndOf(D.adj[i].slice(0, 10)), wrong = new Set();
+    while (wrong.size < 3) { const x = qPool(); if (x !== i && !mine.has(x)) wrong.add(x); }
+    return { q: tr("Which of these proteins interacts directly with {g} ({d})?", { g: gl(i), d: esc(D.N[i].desc) }),
+      opts: shuffle([j, ...wrong]).map((x) => ({ t: `${gl(x)} <span class="note">${esc(D.N[x].desc.slice(0, 48))}</span>`, ok: x === j })),
+      explain: tr("{a} and {b} interact (STRING confidence {c}). The other three are not direct partners.", { a: esc(D.N[i].name), b: esc(D.N[j].name), c: (w / 1000).toFixed(2) }), show: showProt(i) }; } },
+  { lvl: 2, make() {
+    const i = qPool(), p = D.N[i]; if (!p.pws.length) return null;
+    const right = rndOf(p.pws), cand = D.pwNames.map((_, x) => x).filter((x) => !p.pw.includes(x) && D.pwSize[x] >= 15 && D.pwSize[x] <= 300);
+    const wrong = shuffle(cand).slice(0, 3);
+    return { q: tr("Which Reactome pathway does {g} ({d}) take part in?", { g: gl(i), d: esc(p.desc) }),
+      opts: shuffle([right, ...wrong]).map((x) => ({ t: esc(D.pwNames[x]), ok: x === right })),
+      explain: tr("{g} is part of {n} pathways, including: {list}.", { g: esc(p.name), n: p.pw.length, list: p.pws.slice(0, 4).map((x) => esc(D.pwNames[x])).join("; ") }), show: showProt(i) }; } },
+  { lvl: 3, make() {
+    if (!effEdges) effEdges = D.edges.filter(([a, b, , m = 0]) => a < 3000 && b < 3000 && ((m & 3) === 1 || (m & 3) === 2));
+    if (!effEdges.length) return null;
+    const [a, b, , m] = rndOf(effEdges), act = (m & 3) === 1;
+    return { q: tr("According to OmniPath, what does {a} do to {b}?", { a: gl(a), b: gl(b) }),
+      opts: [["activates it", act], ["inhibits it", !act], ["nothing: they only bind", false]].map(([t, ok]) => ({ t: tr(t), ok })),
+      explain: tr(act ? "{a} activates {b}. On the map this link is drawn with an arrow (→)." : "{a} inhibits {b}. On the map this link is drawn with a bar (⊣).", { a: esc(D.N[a].name), b: esc(D.N[b].name) }),
+      show: showProt(a) }; } },
+  { lvl: 3, make() {
+    const a = qPool(), b = qPool(); if (a === b) return null;
+    const p = hopPath(a, b); if (!p || p.length < 3 || p.length > 5) return null;
+    const d = p.length - 1, opts = shuffle([1, 2, 3, 4, 5].filter((x) => x !== d)).slice(0, 3).concat(d).sort((x, y) => x - y);
+    return { q: tr("How many steps is the shortest path between {a} and {b}? (Ignore links supported only by text mining.)", { a: gl(a), b: gl(b) }),
+      opts: opts.map((x) => ({ t: String(x), ok: x === d })),
+      explain: tr("{d} steps, for example: {p}. Most proteins are only 3 to 5 steps apart: the network is a “small world”.", { d, p: p.map((x) => esc(D.N[x].name)).join(" → ") }),
+      show: () => { $("pathFrom").value = D.N[a].name; $("pathFrom").dataset.i = a; $("pathTo").value = D.N[b].name; $("pathTo").dataset.i = b; $("pathNoTm").checked = true; findPath(); } }; } },
+];
+function makeQuestion() {
+  const gens = QGEN.filter((g) => g.lvl <= LEVEL);
+  for (let t = 0; t < 200; t++) { const q = rndOf(gens).make(); if (q) return q; }
+  return QGEN[0].make() || { q: "…", opts: [], explain: "" };
+}
+setLevel(LEVEL, false);
 </script>
 </body>
 </html>
