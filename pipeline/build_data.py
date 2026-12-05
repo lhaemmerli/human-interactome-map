@@ -174,6 +174,24 @@ def parse_protein_names(text):
     return [n for n in dict.fromkeys(out) if n and not n.startswith("EC ")]
 
 
+def clip_sentences(text, limit):
+    """Shorten text to at most `limit` characters, ending on a whole sentence.
+
+    STRING annotations are already cut at ~600 characters and end in "[...]";
+    in that case, or if the text is longer than `limit`, drop the unfinished
+    last sentence so the text never stops mid-word.
+    """
+    text = text.strip()
+    cut = text.endswith("[...]")
+    if cut:
+        text = text[:-5].rstrip()
+    if not cut and len(text) <= limit:
+        return text
+    text = text[:limit]
+    ends = [m.end() for m in re.finditer(r"[.;!?](?=\s|$)", text)]
+    return text[:ends[-1]] if ends else text.rsplit(" ", 1)[0] + " …"
+
+
 def read_tsv(path, opener=open):
     with opener(path, "rt", encoding="utf-8") as fh:
         yield from csv.DictReader(fh, delimiter="\t")
@@ -264,7 +282,7 @@ def main():
             "f": funcs,
             "s": sorted(sys_names.index(x) for x in systems),
             "t": tissues,
-            "about": annot[:400],
+            "about": clip_sentences(annot, 600),
             "ensg": hpa["Ensembl"] if hpa else "",
             "alias": aliases[:12],
             "d": diseases,
